@@ -7,12 +7,12 @@
  */
 
 const STAGES = [
-  { n: "01", name: "Script", line: "A model writes the words, scene by scene." },
-  { n: "02", name: "Stills", line: "One image per scene, all in one art direction." },
-  { n: "03", name: "Voice", line: "The script is read aloud. This is also the clock." },
-  { n: "04", name: "Timeline", line: "Every cut, zoom and caption gets a timestamp." },
-  { n: "05", name: "Captions", line: "Word-by-word timing, burned into the picture." },
-  { n: "06", name: "Render", line: "FFmpeg assembles it. One MP4 comes out." },
+  { n: "01", name: "Script", line: "Your one line becomes a script, split into scenes." },
+  { n: "02", name: "Stills", line: "Every scene gets an image, all in one look." },
+  { n: "03", name: "Voice", line: "The script gets read aloud, scene by scene." },
+  { n: "04", name: "Timing", line: "Every cut, zoom and caption gets its moment." },
+  { n: "05", name: "Captions", line: "Each word lights up as it's spoken." },
+  { n: "06", name: "Export", line: "All of it becomes one video, ready to post." },
 ];
 
 function Perforation() {
@@ -32,7 +32,7 @@ export function Pipeline() {
   return (
     <section className="shell reveal py-24" id="how">
       <p className="label mb-5">What happens after you press go</p>
-      <h2 className="h2 m-0 max-w-[18ch]">Six stages, in this order.</h2>
+      <h2 className="h2 m-0 max-w-[20ch]">Six steps. One of them is yours.</h2>
 
       <div className="mt-12 overflow-x-auto pb-2">
         <div
@@ -55,7 +55,7 @@ export function Pipeline() {
               >
                 <span
                   className="label block"
-                  style={{ color: i === 2 ? "var(--cyan)" : "var(--muted)" }}
+                  style={{ color: i === 0 ? "var(--cyan)" : "var(--muted)" }}
                 >
                   {s.n}
                 </span>
@@ -77,11 +77,10 @@ export function Pipeline() {
         className="mt-8 max-w-[62ch] text-[0.95rem] leading-[1.65]"
         style={{ color: "var(--muted)" }}
       >
-        <span style={{ color: "var(--cyan)" }}>Voice runs before the timeline
-        on purpose.</span>{" "}
-        How long each scene lasts is measured from how long the audio actually
-        turned out — never guessed ahead of time. Do it the other way round and
-        the captions drift out of sync with the speaking by the end of the reel.
+        <span style={{ color: "var(--cyan)" }}>Say what it&rsquo;s about, and
+        roughly how it should feel.</span>{" "}
+        That&rsquo;s the whole input. The other five steps run without you, and
+        a finished video turns up at the end.
       </p>
     </section>
   );

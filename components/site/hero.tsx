@@ -18,16 +18,18 @@ export function Hero() {
             className="mt-7 max-w-[46ch] text-[1.06rem] leading-[1.62]"
             style={{ color: "var(--muted)" }}
           >
-            Describe a topic in one line. Get back a finished vertical video —
-            script written, voice recorded, captions timed, cuts assembled.
-            Nothing to edit, nothing to drag around a timeline.
+            Type one line about what it&rsquo;s for &mdash; &ldquo;how compound
+            interest actually works&rdquo;, &ldquo;three stretches for a stiff
+            back&rdquo;. A few minutes later there&rsquo;s a finished vertical
+            video: written, narrated, captioned, cut.
           </p>
 
           <p
             className="mt-5 max-w-[46ch] text-[1.06rem] leading-[1.62]"
             style={{ color: "var(--muted)" }}
           >
-            It takes a few minutes, not an afternoon.
+            No timeline to drag, no keyframes, no export settings to get
+            wrong. You were never going to enjoy that part anyway.
           </p>
 
           <div className="mt-10">

@@ -26,16 +26,16 @@ export function Series() {
             className="mt-7 max-w-[46ch] text-[1rem] leading-[1.65]"
             style={{ color: "var(--muted)" }}
           >
-            A series pins its art direction and its voice once. Every episode
-            after that inherits both, so the sixth one still reads as the same
-            show as the first — same palette, same light, same person speaking.
+            Three frames, one look. Same colours, same light, same feel
+            &mdash; because the look is set once for the whole series and every
+            scene after that inherits it, instead of being reinvented each
+            time.
           </p>
           <p
             className="mt-4 max-w-[46ch] text-[0.9rem] leading-[1.6]"
             style={{ color: "var(--muted)" }}
           >
-            The frames on the right are real output from an early test run, not
-            stock photography.
+            Real output from an early test run, not stock photography.
           </p>
         </div>
 

@@ -11,8 +11,8 @@ export function Closing() {
           className="mx-auto mt-6 max-w-[48ch] text-[1rem] leading-[1.65]"
           style={{ color: "var(--muted)" }}
         >
-          Being built in the open, one stage at a time. When there&rsquo;s
-          something real enough to hand over, this page will say so instead.
+          Being built one step at a time. When there&rsquo;s something worth
+          putting in your hands, this page will change.
         </p>
         <div className="mt-9 flex justify-center">
           <ComingSoon big />

@@ -10,17 +10,17 @@ const FEATURES = [
   {
     label: "Motion",
     title: "It moves like a video.",
-    line: "Every still slowly pushes and drifts, and scenes cross-fade into each other. Without that you have a slideshow, and a slideshow gets scrolled past.",
+    line: "Every image slowly pushes in and drifts, and one scene fades into the next. Skip that and you've made a slideshow — and people scroll straight past slideshows.",
   },
   {
     label: "Series",
-    title: "Episode six matches episode one.",
-    line: "Pin a look and a voice to a series and every episode inherits both. The point of a channel is that it feels like one channel.",
+    title: "Episode six looks like episode one.",
+    line: "Set a look and a voice once, and every episode after it inherits both. That's the difference between a channel and a pile of videos.",
   },
   {
     label: "Price",
-    title: "You see the number before you press go.",
-    line: "The cost of a reel is quoted up front and charged once. No meter running in the background, no bill at the end of the month you have to work out backwards.",
+    title: "The price is on the button.",
+    line: "You see what a reel costs before you make it, and that's what it costs. Nothing quietly meters in the background while you're off doing something else.",
   },
 ];
 
