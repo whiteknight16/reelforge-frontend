@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Latin, Martian_Mono } from "next/font/google";
 import { Themes } from "@/components/theme-provider";
 import { Grain } from "@/components/ui/grain";
+import { SITE, IS_PUBLIC_HOST } from "@/lib/site";
 import "./globals.css";
 
 /**
@@ -25,15 +26,42 @@ const martian = Martian_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ReelForge — reels that make themselves",
-  description:
-    "Describe a topic in one line. Get back a finished vertical video — script, voiceover, captions and cuts, already assembled. Coming soon.",
-  openGraph: {
-    title: "ReelForge — reels that make themselves",
-    description:
-      "Describe a topic in one line. Get back a finished vertical video, already assembled.",
-    type: "website",
+  // Makes every relative URL below (and the OG/Twitter image files that Next
+  // picks up from this folder) resolve to absolute ones. Social scrapers
+  // reject relative image paths outright.
+  metadataBase: new URL(SITE.url),
+
+  // `template` applies to future pages; `default` is this one.
+  title: {
+    default: SITE.title,
+    template: `%s — ${SITE.name}`,
   },
+  description: SITE.description,
+  applicationName: SITE.name,
+
+  alternates: { canonical: "/" },
+
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    url: "/",
+    title: SITE.title,
+    description: SITE.shortDescription,
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: SITE.title,
+    description: SITE.shortDescription,
+  },
+
+  // Don't invite Google to index a localhost build. Once NEXT_PUBLIC_SITE_URL
+  // is set, this flips to indexable on its own.
+  robots: IS_PUBLIC_HOST
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
+
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export const viewport: Viewport = {

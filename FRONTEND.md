@@ -247,6 +247,30 @@ This is deliberate: the visual direction was picked fast and should stay cheap t
 
 ---
 
+## Brand assets and metadata
+
+| File | What it is |
+|---|---|
+| `app/icon.svg` | Favicon. The nav's 9:16 frame mark, with colours hard-coded — a favicon has no CSS context so it can't read tokens. |
+| `app/apple-icon.png` | 180×180 home-screen icon. Square and full-bleed; iOS rounds the corners itself, so don't round them twice. |
+| `app/opengraph-image.png` | 1200×630 social card. Real Anek type, a real generated still. |
+| `app/twitter-image.png` | Same image. Next doesn't reuse the OG file for Twitter automatically. |
+
+**`NEXT_PUBLIC_SITE_URL` must be set wherever this is deployed.** Everything —
+canonical URL, `og:image`, `robots.txt`, `sitemap.xml` — is derived from it via
+`lib/site.ts`.
+
+If it's missing, the site falls back to localhost **and deliberately serves `noindex` and
+`Disallow: /`**. That's the safe failure: a deploy that forgets the variable quietly
+doesn't get indexed, instead of loudly telling Google that the canonical home page lives
+at `http://localhost:3000`. Undoing the second one takes weeks.
+
+If you change the OG card, re-render it rather than editing the PNG — the source used to
+generate it is a plain HTML file, and a card whose type doesn't match the site's is worse
+than no card.
+
+---
+
 ## The quality floor (not negotiable)
 
 - Works down to 360px wide.

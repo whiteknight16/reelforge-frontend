@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!--
+    Same mark as the nav: the 9:16 frame, because that's the product's unit.
+    Colours are hard-coded — a favicon has no CSS context, so it can't read
+    tokens. The petrol square gives it an edge on both light and dark tab bars,
+    and at 16px what survives is "dark frame, magenta dot", which is enough to
+    pick out of a row of tabs.
+  -->
+  <rect width="32" height="32" rx="7" fill="#070C0F"/>
+  <rect x="10.4" y="6.4" width="11.2" height="19.2" rx="2.6"
+        fill="none" stroke="#E6EDF0" stroke-width="2.1"/>
+  <circle cx="16" cy="19.6" r="2.9" fill="#FF2E7E"/>
+</svg>
