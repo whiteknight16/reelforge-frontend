@@ -28,8 +28,7 @@ export function Footer() {
       <div className="shell flex flex-col items-center justify-between gap-4 py-9 sm:flex-row">
         <span className="label">ReelForge</span>
         <span className="label" style={{ letterSpacing: "0.1em" }}>
-          Made in India ·{" "}
-          <span style={{ fontFamily: "var(--font-anek-deva)" }}>भारत</span>
+          Made in India
         </span>
       </div>
     </footer>

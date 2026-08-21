@@ -67,7 +67,6 @@
   --color-halo: var(--halo);
   --color-cyan: var(--cyan);
   --font-display: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
-  --font-deva: var(--font-anek-deva), var(--font-anek), sans-serif;
   --font-mono: var(--font-martian), ui-monospace, monospace;
 }
 
@@ -247,40 +246,29 @@ body {
 
 .karaoke {
   --word-step: 0.42s;
-  --word-count: 10;
+  --word-count: 10; /* overridden inline from the real word count */
 }
 
 .karaoke-word {
   display: inline-block;
   /* inline-block collapses a trailing space, so the gap has to be a margin */
   margin-inline-end: 0.3em;
-  color: color-mix(in oklab, #fff 72%, transparent);
-  text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+  color: color-mix(in oklab, #fff 78%, transparent);
+  /* a plain drop shadow for legibility over footage — this is not a glow */
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
   animation: word-lit calc(var(--word-step) * var(--word-count)) linear infinite;
   animation-delay: calc(var(--i) * var(--word-step));
   will-change: color;
 }
 
 @keyframes word-lit {
-  0% {
-    color: var(--halo);
-    text-shadow:
-      0 0 14px color-mix(in oklab, var(--halo) 75%, transparent),
-      0 1px 10px rgb(0 0 0 / 0.55);
-  }
+  0%,
   9.99% {
     color: var(--halo);
-    text-shadow:
-      0 0 14px color-mix(in oklab, var(--halo) 75%, transparent),
-      0 1px 10px rgb(0 0 0 / 0.55);
   }
-  10% {
-    color: color-mix(in oklab, #fff 72%, transparent);
-    text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
-  }
+  10%,
   100% {
-    color: color-mix(in oklab, #fff 72%, transparent);
-    text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
+    color: color-mix(in oklab, #fff 78%, transparent);
   }
 }
 

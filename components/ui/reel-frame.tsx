@@ -4,24 +4,24 @@ import Image from "next/image";
  * The signature element (FRONTEND.md).
  *
  * A real 9:16 frame, showing a real gpt-image-2 still from backend/test_scripts,
- * drifting under Ken Burns, with Hindi karaoke captions lighting word by word.
+ * drifting under Ken Burns, with captions lighting word by word.
  *
- * The magenta on the active word is the ONLY neon allowed inside a reel frame,
- * because it's the one place the app genuinely draws on the footage.
+ * The magenta on the active word is the ONLY colour from the Signal palette
+ * allowed inside a reel frame, because it's the one place the app genuinely
+ * draws on the footage. It is flat — no glow. See FRONTEND.md.
  */
 
-// "Save a little every day — over years it makes a big difference."
 const WORDS = [
-  "हर",
-  "रोज़",
-  "थोड़ा",
-  "बचाओ",
-  "सालों",
-  "में",
-  "बड़ा",
-  "फ़र्क़",
-  "पड़ता",
-  "है",
+  "Save",
+  "a",
+  "little",
+  "every",
+  "day.",
+  "Years",
+  "turn",
+  "it",
+  "into",
+  "something.",
 ];
 
 const SENTENCE = WORDS.join(" ");
@@ -57,31 +57,17 @@ export function ReelFrame() {
           className="kenburns absolute inset-0 h-full w-full object-cover"
         />
 
-        {/* language badge — the wedge, stated inside the product, not in marketing copy */}
-        <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span
-            className="label rounded-full px-2.5 py-1"
-            style={{
-              background: "color-mix(in oklab, #000 55%, transparent)",
-              backdropFilter: "blur(8px)",
-              color: "#ffffff",
-            }}
-          >
-            <span style={{ fontFamily: "var(--font-anek-deva)" }}>हिन्दी</span>
-          </span>
-        </div>
-
         {/* caption bar — the one frosted panel we're allowed */}
         <div className="glass-on-film absolute inset-x-0 bottom-0 px-4 pb-5 pt-4">
           <p
             className="karaoke m-0 text-center"
             style={{
-              fontFamily: "var(--font-anek-deva)",
-              fontSize: "1.32rem",
-              lineHeight: 1.45,
+              fontSize: "1.24rem",
+              lineHeight: 1.4,
               fontWeight: 600,
+              // drive the loop length off the real word count so the two can't drift
+              ["--word-count" as string]: WORDS.length,
             }}
-            lang="hi"
           >
             <span className="sr-only">{SENTENCE}</span>
             {WORDS.map((w, i) => (

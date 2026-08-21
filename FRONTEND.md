@@ -100,7 +100,11 @@ with a *wide faint bloom*, so it's always at least two shadows:
 
 Rules:
 - **Max two glowing things per viewport.** If a third wants to glow, it doesn't get to.
-- Glow only on: the active caption word, focus rings, and the single hero accent.
+- Glow only on: focus rings, and the single bloom behind the hero frame.
+- **The active caption word does NOT glow.** It changes colour, flatly. Captions sit on
+  footage and already carry a drop shadow for legibility; adding a bloom on top read as
+  an effect for its own sake, which is the exact failure mode the two-worlds rule exists
+  to prevent. Colour alone is enough to say "this word is being spoken now".
 - **Light mode: `--glow-halo: 2px 2px 0 var(--halo)`.** Flat. No blur. Ink, not light.
 
 ## Glass (the "blur" you asked for)
@@ -145,15 +149,21 @@ Three faces, one family decision that matters:
 
 | Role | Face | Why this one |
 |---|---|---|
-| Display | **Anek Latin** | Variable width + weight. Headlines run condensed and heavy. |
-| Devanagari | **Anek Devanagari** | Same superfamily, same designer, drawn to sit with the Latin. |
+| Display | **Anek Latin** | Variable width **and** weight. Headlines run condensed and heavy. |
+| Body | **Anek Latin** | Same family at normal width, regular weight. |
 | Utility | **Martian Mono** | Eyebrows, stage numbers, technical labels. Wide and odd on purpose. |
 
-**Why Anek and not Inter/Geist:** Anek is a superfamily built by Ek Type specifically to
-cover Indian scripts with one consistent design. This product's whole reason to exist is
-Indic-language voiceover. Using a typeface that was drawn for Devanagari — and whose Latin
-is a sibling of it, not an afterthought — means the Hindi and the English on a page are
-actually the same voice. Inter has no Devanagari. That's the entire argument.
+**Why Anek and not Inter/Geist:** the `wdth` axis. The headlines are genuinely condensed
+— drawn narrow by the typeface — rather than a normal-width face squashed with a
+transform, which is what most sites do and which always looks slightly wrong because the
+strokes thin out unevenly. Running display and body from one variable family also means
+the whole page has one voice, set by two coordinates on the same axes instead of two
+fonts that merely tolerate each other.
+
+> **Historical note.** Anek was originally chosen because it's an Ek Type superfamily
+> covering Indian scripts, and the product led on Indic-language voiceover. That
+> positioning was dropped from the page (see below), and `Anek_Devanagari` came out with
+> it. Anek Latin stayed on its own merits — the width axis is worth it regardless.
 
 ### Scale
 
@@ -188,6 +198,22 @@ Hover states are colour and border only. No lift, no scale, no shadow bounce.
 **`prefers-reduced-motion: reduce` kills all three.** Not "shortens" — kills. Someone who
 set that flag gets a static page, and a static page here still works because the design
 doesn't depend on movement to make sense.
+
+---
+
+## What this page deliberately does not say
+
+**The Indic-language angle is off the page.** No Hindi in the hero, no Devanagari
+anywhere, no language feature, and the karaoke caption is in English.
+
+Worth knowing before you change it back: `docs/architecture.md` describes Indic-language
+voiceover (Sarvam TTS) as the reason this product exists, and the wedge is real. Keeping
+it off the public page is a positioning choice, not a statement that it doesn't matter.
+
+Reversing it is cheap and always will be — it's copy in `hero.tsx`, one word array in
+`reel-frame.tsx`, and re-adding the `Anek_Devanagari` import. Nothing structural depends
+on it. Don't quietly re-add it because it seems like an obvious win; it was taken out on
+purpose.
 
 ---
 

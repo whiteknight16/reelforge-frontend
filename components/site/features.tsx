@@ -8,16 +8,6 @@
 
 const FEATURES = [
   {
-    label: "Language",
-    title: "Spoken, not subtitled.",
-    line: "Hindi and the other Indian languages, in a real voice. Most tools give you English audio with translated text pasted on top. That isn't the same thing and viewers can tell.",
-  },
-  {
-    label: "Captions",
-    title: "Words light up as they're said.",
-    line: "Timed to the audio at the level of individual words, then burned into the picture so they survive every re-upload and every platform's compression.",
-  },
-  {
     label: "Motion",
     title: "It moves like a video.",
     line: "Every still slowly pushes and drifts, and scenes cross-fade into each other. Without that you have a slideshow, and a slideshow gets scrolled past.",

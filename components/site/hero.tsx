@@ -27,14 +27,7 @@ export function Hero() {
             className="mt-5 max-w-[46ch] text-[1.06rem] leading-[1.62]"
             style={{ color: "var(--muted)" }}
           >
-            In{" "}
-            <span
-              style={{ color: "var(--text)", fontFamily: "var(--font-anek-deva)" }}
-            >
-              हिन्दी
-            </span>
-            , and the other languages actually spoken around you — spoken aloud,
-            not subtitled.
+            It takes a few minutes, not an afternoon.
           </p>
 
           <div className="mt-10">

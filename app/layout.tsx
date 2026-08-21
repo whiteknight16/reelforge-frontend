@@ -1,26 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Anek_Devanagari, Martian_Mono } from "next/font/google";
+import { Anek_Latin, Martian_Mono } from "next/font/google";
 import { Themes } from "@/components/theme-provider";
 import { Grain } from "@/components/ui/grain";
 import "./globals.css";
 
 /**
- * Anek is a superfamily drawn by Ek Type to cover Indian scripts with one
- * consistent design. This product exists because of Indic-language voiceover,
- * so the Hindi and the Latin on a page should be the same voice, not a pairing
- * of convenience. See FRONTEND.md.
+ * Anek Latin is variable on both weight and WIDTH. The width axis is the whole
+ * reason it's here: the headlines run genuinely condensed rather than squashed
+ * by a transform, and the body runs at normal width from the same family. See
+ * FRONTEND.md.
  */
 const anek = Anek_Latin({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-anek",
-  display: "swap",
-});
-
-const anekDeva = Anek_Devanagari({
-  subsets: ["devanagari", "latin"],
-  axes: ["wdth"],
-  variable: "--font-anek-deva",
   display: "swap",
 });
 
@@ -34,11 +27,11 @@ const martian = Martian_Mono({
 export const metadata: Metadata = {
   title: "ReelForge — reels that make themselves",
   description:
-    "Describe a topic. Get back a finished vertical video — script, voiceover, captions and cuts, in Hindi and other Indian languages. Coming soon.",
+    "Describe a topic in one line. Get back a finished vertical video — script, voiceover, captions and cuts, already assembled. Coming soon.",
   openGraph: {
     title: "ReelForge — reels that make themselves",
     description:
-      "Describe a topic. Get back a finished vertical video, in Hindi and other Indian languages.",
+      "Describe a topic in one line. Get back a finished vertical video, already assembled.",
     type: "website",
   },
 };
@@ -55,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${anek.variable} ${anekDeva.variable} ${martian.variable}`}
+      className={`${anek.variable} ${martian.variable}`}
     >
       <body>
         <Themes>

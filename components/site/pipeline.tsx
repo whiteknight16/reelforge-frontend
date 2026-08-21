@@ -9,7 +9,7 @@
 const STAGES = [
   { n: "01", name: "Script", line: "A model writes the words, scene by scene." },
   { n: "02", name: "Stills", line: "One image per scene, all in one art direction." },
-  { n: "03", name: "Voice", line: "Read aloud in your language. This is also the clock." },
+  { n: "03", name: "Voice", line: "The script is read aloud. This is also the clock." },
   { n: "04", name: "Timeline", line: "Every cut, zoom and caption gets a timestamp." },
   { n: "05", name: "Captions", line: "Word-by-word timing, burned into the picture." },
   { n: "06", name: "Render", line: "FFmpeg assembles it. One MP4 comes out." },
