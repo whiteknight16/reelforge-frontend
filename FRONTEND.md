@@ -34,13 +34,19 @@ every glowing thing on screen is telling you something true.
 
 ## Colour
 
-**Dark is the design's home state.** The product is a video tool; you judge footage in a
-dark room, and every colour here was picked against a dark ground first.
+**Light is the default.** A first-time visitor lands on the contact sheet, whatever their
+OS is set to. The toggle switches to dark and that choice is remembered from then on.
 
-But the page still follows the reader's OS setting on first visit, and the toggle
-overrides it from then on. Forcing dark on someone who has told their machine they want
-light is a preference we don't get to have. Light mode is fully designed, not a fallback
-— see "contact sheet" below.
+Worth knowing, because it explains why the tokens are ordered the way they are: the
+palette was *designed* dark first. This is a video tool and you judge footage in a dark
+room, so every colour was picked against a dark ground and then translated to paper.
+That's history, not hierarchy — both themes are fully designed and neither is a fallback.
+
+The page deliberately does **not** follow `prefers-color-scheme`. `enableSystem` is off in
+`theme-provider.tsx`: with an explicit `defaultTheme` it can't change the outcome, and
+leaving it on just makes the code look like it respects a setting it ignores. The browser
+`themeColor` is pinned to the light background for the same reason — chrome that follows
+the OS would disagree with a page that doesn't.
 
 > "Projection" and "contact sheet" are **internal names for the two colour
 > schemes**, useful for talking about the design. They are not UI copy. The

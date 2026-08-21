@@ -37,10 +37,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f4ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#070c0f" },
-  ],
+  // The page defaults to light regardless of OS setting, so browser chrome
+  // shouldn't follow prefers-color-scheme either — it would disagree with the
+  // page for anyone whose OS is dark.
+  themeColor: "#f7f4ef",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

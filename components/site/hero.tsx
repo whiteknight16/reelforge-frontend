@@ -6,8 +6,6 @@ export function Hero() {
     <section className="shell relative pb-24 pt-16 sm:pt-24">
       <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1.05fr)_380px] lg:gap-20">
         <div>
-          <p className="label mb-7">In development</p>
-
           <h1 className="display m-0">
             Reels that
             <br />
